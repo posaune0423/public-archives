@@ -1,0 +1,5 @@
+# Development environment variables for Wrangler
+# Copy this file to .dev.vars and update with your actual values
+
+BROWSERLESS_API_KEY=your_browserless_api_key_here
+LOG_LEVEL=info

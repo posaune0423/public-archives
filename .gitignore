@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+bun.lockb
+
+# Cloudflare Workers
+.wrangler/
+dist/
+
+# Environment variables
+.env
+.env.local
+.dev.vars
+
+# Build outputs
+*.tsbuildinfo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.idea/
+
+# Logs
+*.log
