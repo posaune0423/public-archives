@@ -90,3 +90,10 @@ const client = createWorkersAiClient({ aiBinding: mockAiBinding });
 // ✅ 良い例: unknown を経由
 const calls = mockGenerate.mock.calls as unknown as Array<[ImageRequest, unknown?]>;
 ```
+
+Please refer to the following steering documents for more information:
+
+- @.kiro/steering/structure.md
+- @.kiro/steering/product.md
+- @.kiro/steering/tech.md
+- @docs/test-error-analysis-2025-11.md

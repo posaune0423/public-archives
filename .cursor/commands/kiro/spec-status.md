@@ -1,94 +1,110 @@
 <meta>
 description: Show specification status and progress
-argument-hint: <feature-name:$1>
 </meta>
 
 # Specification Status
 
-<background_information>
+Show current status and progress for feature: **[feature-name]**
 
-- **Mission**: Display comprehensive status and progress for a specification
-- **Success Criteria**:
-  - Show current phase and completion status
-  - Identify next actions and blockers
-  - Provide clear visibility into progress
-    </background_information>
+## Spec Context
 
-<instructions>
-## Core Task
-Generate status report for feature **$1** showing progress across all phases.
+### Spec Files
 
-## Execution Steps
+- Spec directory: Inspect via list_dir/glob_file_search for `.kiro/specs/[feature-name]/`
+- Spec metadata: `.kiro/specs/[feature-name]/spec.json`
+- Requirements: `.kiro/specs/[feature-name]/requirements.md`
+- Design: `.kiro/specs/[feature-name]/design.md`
+- Tasks: `.kiro/specs/[feature-name]/tasks.md`
 
-### Step 1: Load Spec Context
+### All Specs Overview
 
-- Read `.kiro/specs/$1/spec.json` for metadata and phase status
-- Read existing files: `requirements.md`, `design.md`, `tasks.md` (if they exist)
-- Check `.kiro/specs/$1/` directory for available files
+- Available specs: Discover via list_dir/glob_file_search under `.kiro/specs/`
+- Active specs: Filter `spec.json` files with `implementation_ready=true` by reading and parsing JSON (no shell)
 
-### Step 2: Analyze Status
+## Task: Generate Status Report
 
-**Parse each phase**:
+Create comprehensive status report for the specification in the language specified in spec.json (check `.kiro/specs/[feature-name]/spec.json` for "language" field):
 
-- **Requirements**: Count requirements and acceptance criteria
-- **Design**: Check for architecture, components, diagrams
-- **Tasks**: Count completed vs total tasks (parse `- [x]` vs `- [ ]`)
-- **Approvals**: Check approval status in spec.json
+### 1. Specification Overview
 
-### Step 3: Generate Report
+Display:
 
-Create report in the language specified in spec.json covering:
+- Feature name and description
+- Creation date and last update
+- Current phase (requirements/design/tasks/implementation)
+- Overall completion percentage
 
-1. **Current Phase & Progress**: Where the spec is in the workflow
-2. **Completion Status**: Percentage complete for each phase
-3. **Task Breakdown**: If tasks exist, show completed/remaining counts
-4. **Next Actions**: What needs to be done next
-5. **Blockers**: Any issues preventing progress
+### 2. Phase Status
 
-## Critical Constraints
+For each phase, show:
 
-- Use language from spec.json
-- Calculate accurate completion percentages
-- Identify specific next action commands
-  </instructions>
+- ✅ **Requirements Phase**: [completion %]
+  - Requirements count: [number]
+  - Acceptance criteria defined: [yes/no]
+  - Requirements coverage: [complete/partial/missing]
 
-## Tool Guidance
+- ✅ **Design Phase**: [completion %]
+  - Architecture documented: [yes/no]
+  - Components defined: [yes/no]
+  - Diagrams created: [yes/no]
+  - Integration planned: [yes/no]
 
-- **Read**: Load spec.json first, then other spec files as needed
-- **Parse carefully**: Extract completion data from tasks.md checkboxes
-- Use **Glob** to check which spec files exist
+- ✅ **Tasks Phase**: [completion %]
+  - Total tasks: [number]
+  - Completed tasks: [number]
+  - Remaining tasks: [number]
+  - Blocked tasks: [number]
 
-## Output Description
+### 3. Implementation Progress
 
-Provide status report in the language specified in spec.json:
+If in implementation phase:
 
-**Report Structure**:
+- Task completion breakdown
+- Current blockers or issues
+- Estimated time to completion
+- Next actions needed
 
-1. **Feature Overview**: Name, phase, last updated
-2. **Phase Status**: Requirements, Design, Tasks with completion %
-3. **Task Progress**: If tasks exist, show X/Y completed
-4. **Next Action**: Specific command to run next
-5. **Issues**: Any blockers or missing elements
+#### Task Completion Tracking
 
-**Format**: Clear, scannable format with emojis (✅/⏳/❌) for status
+- Parse tasks.md checkbox status: `- [x]` (completed) vs `- [ ]` (pending)
+- Count completed vs total tasks
+- Show completion percentage
+- Identify next uncompleted task
 
-## Safety & Fallback
+### 4. Quality Metrics
 
-### Error Scenarios
+Show:
 
-**Spec Not Found**:
+- Requirements coverage: [percentage]
+- Design completeness: [percentage]
+- Task granularity: [appropriate/too large/too small]
+- Dependencies resolved: [yes/no]
 
-- **Message**: "No spec found for `$1`. Check available specs in `.kiro/specs/`"
-- **Action**: List available spec directories
+### 5. Recommendations
 
-**Incomplete Spec**:
+Based on status, provide:
 
-- **Warning**: Identify which files are missing
-- **Suggested Action**: Point to next phase command
+- Next steps to take
+- Potential issues to address
+- Suggested improvements
+- Missing elements to complete
 
-### List All Specs
+### 6. Steering Alignment
 
-To see all available specs:
+Check alignment with steering documents:
 
-- Run with no argument or use wildcard
-- Shows all specs in `.kiro/specs/` with their status
+- Architecture consistency: [aligned/misaligned]
+- Technology stack compliance: [compliant/non-compliant]
+- Product requirements alignment: [aligned/misaligned]
+
+## Instructions
+
+1. **Check spec.json for language** - Use the language specified in the metadata
+2. **Parse all spec files** to understand current state
+3. **Calculate completion percentages** for each phase
+4. **Identify next actions** based on current progress
+5. **Highlight any blockers** or issues
+6. **Provide clear recommendations** for moving forward
+7. **Check steering alignment** to ensure consistency
+
+Generate status report that provides clear visibility into spec progress and next steps.
