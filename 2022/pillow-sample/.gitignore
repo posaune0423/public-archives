@@ -1,0 +1,8 @@
+node_modules
+.serverless
+.build
+config/.env.dev
+swagger/
+*/__pycache__
+**/*.pyc
+out.png
