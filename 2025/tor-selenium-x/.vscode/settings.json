@@ -1,0 +1,73 @@
+{
+  "cSpell.words": [
+    "appuser",
+    "cpus",
+    "dbus",
+    "duckduckgo",
+    "healthcheck",
+    "htmlcov",
+    "KHTML",
+    "prefs",
+    "pyproject",
+    "PYTHONPATH",
+    "PYTHONUNBUFFERED",
+    "tbdriver",
+    "tbselenium",
+    "torrc"
+  ],
+
+  // Python settings
+  "python.defaultInterpreterPath": "./.venv/bin/python",
+  "python.venvPath": ".",
+  "python.terminal.activateEnvironment": true,
+
+  // Ruff - unified linter, formatter, and import organizer
+  "[python]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.codeActionsOnSave": {
+      "source.fixAll.ruff": "explicit",
+      "source.organizeImports.ruff": "explicit"
+    }
+  },
+
+  // Ruff extension settings
+  "ruff.enable": true,
+  "ruff.lint.enable": true,
+  "ruff.configuration": "./pyproject.toml",
+  "ruff.importStrategy": "fromEnvironment",
+
+  // Editor settings
+  "editor.rulers": [120],
+  "editor.wordWrap": "off",
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+
+  // File settings
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.exclude": {
+    "**/.ruff_cache": true,
+    "**/.pytest_cache": true,
+    "**/__pycache__": true,
+    "**/*.pyc": true,
+    "**/*.pyo": true,
+    "**/.coverage": true,
+    "**/htmlcov": true,
+    "**/.mypy_cache": true,
+    "**/*.egg-info": true,
+    "**/.DS_Store": true
+  },
+
+  // Testing settings
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": ["tests"],
+
+  // Pylance settings - add src to extraPaths for absolute imports
+  "python.analysis.extraPaths": ["./src"],
+  "python.analysis.autoImportCompletions": true,
+  "python.analysis.typeCheckingMode": "basic",
+  "python.pythonPath": "./.venv/bin/python"
+}
