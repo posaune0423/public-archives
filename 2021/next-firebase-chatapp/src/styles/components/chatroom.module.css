@@ -1,0 +1,74 @@
+.main {
+  padding: 10px;
+  margin-bottom: 10vh;
+  overflow-y: scroll;
+  display: flex;
+  flex-direction: column;
+}
+
+.main::-webkit-scrollbar {
+  width: 0.25rem;
+}
+
+.form {
+  height: 8vh;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  font-size: 0.8rem;
+  box-shadow: 0 0px 1px 0px #454545;
+  background-color: white;
+}
+
+.form div {
+  width: 8vh;
+}
+
+.form button {
+  width: 8vh;
+}
+
+.image {
+  border: none;
+  color: white;
+  padding: 2vh 2vh;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  font-size: 1.25rem;
+  background-color: white;
+}
+
+.image input {
+  display: none;
+}
+
+.input {
+  line-height: 1.5;
+  width: 100%;
+  font-size: 1.2rem;
+  background: white;
+  color: #232323;
+  outline: none;
+  border: none;
+  padding: 0 10px;
+  caret-color: #1976d2;
+}
+
+.button {
+  border: none;
+  color: white;
+  padding: 2vh 2vh;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  font-size: 1.25rem;
+  background-color: white;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
