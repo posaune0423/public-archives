@@ -1,0 +1,41 @@
+{
+  "name": "solid-pwa",
+  "version": "0.0.0",
+  "description": "",
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "build": "vite build",
+    "serve": "vite preview",
+    "format": "prettier --write .",
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix .",
+    "generate-pwa-assets": "pwa-asset-generator public/icon.png public/pwa --background '#101828'"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint/js": "^9.25.1",
+    "@tailwindcss/vite": "^4.0.7",
+    "eslint": "^9.25.1",
+    "eslint-config-prettier": "^10.1.2",
+    "eslint-plugin-solid": "^0.14.5",
+    "prettier": "^3.5.3",
+    "pwa-asset-generator": "^8.0.4",
+    "solid-icons": "^1.1.0",
+    "tailwindcss": "^4.0.7",
+    "tailwindcss-animate": "^1.0.7",
+    "tailwindcss-safe-area": "^0.6.0",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.31.0",
+    "vite": "^6.0.0",
+    "vite-plugin-pages": "^0.33.0",
+    "vite-plugin-pwa": "^1.0.0",
+    "vite-plugin-solid": "^2.11.6"
+  },
+  "dependencies": {
+    "@solidjs/router": "^0.15.3",
+    "@tanstack/solid-query": "^5.74.7",
+    "solid-js": "^1.9.5"
+  }
+}
