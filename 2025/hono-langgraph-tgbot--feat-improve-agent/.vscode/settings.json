@@ -1,0 +1,61 @@
+{
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "explicit"
+  },
+
+  "files.associations": {
+    "*.mdc": "markdown",
+    ".dev.vars": "dotenv"
+  },
+
+  "biome.enabled": false,
+  "eslint.enable": true,
+  "deno.enable": false,
+
+  "[mdx]": {
+    "editor.defaultFormatter": "unifiedjs.vscode-mdx"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[json5]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+
+  "typescript.preferences.includePackageJsonAutoImports": "auto",
+  "typescript.suggest.autoImports": true,
+
+  "cSpell.words": [
+    "bollinger",
+    "Chacha",
+    "ciphertext",
+    "COOLDOWN",
+    "Dhkem",
+    "driftie",
+    "helius",
+    "hpke",
+    "langchain",
+    "macd",
+    "neverthrow",
+    "OBVZ",
+    "Ohlcv",
+    "Solana",
+    "technicalindicators",
+    "Upserted",
+    "VWAP",
+    "Vybe",
+    "zscore"
+  ],
+  "git.ignoreLimitWarning": true
+}
