@@ -1,0 +1,16 @@
+{
+  "name": "Dare",
+  "short_name": "Dare",
+  "icons": [
+    {
+      "src": "/icons/icon512_maskable.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#FFFFFF",
+  "background_color": "#FFFFFF",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any"
+}
