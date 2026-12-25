@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %} SkyHack | Airports {% endblock %}
+{% load static %}
+{% load utils %}
+{% load cloudinary %}
+{% load countries %}
+
+{% block body %}
+    <!-- Filter Box -->
+    {% if is_search %}
+        <div class="filter_box">
+            <form action="" method="get" role="search">
+                <img src="{% static 'images/search.svg' %}" alt="">
+                <input type="search" name="q" value="{{ request.GET.q }}" placeholder="Search airport..." class="pr-0">
+            </form>
+        </div>
+    {% else %}
+        {% get_countries as countries %}
+        <form class="filter_box mx-5">
+            <div class="form-row align-items-center justify-content-center">
+                <div class="col-auto my-1">
+                    <select class="custom-select my-1" id="inlineFormCustomSelectPref" name="country">
+                        <option selected value="">Filter by Countries</option>
+                        {% for country in countries %}
+                            <option value="{{ country.code }}">{{ country.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary text-white">Submit</button>
+                </div>
+            </div>
+        </form>
+    {% endif %}
+
+
+    {% if airports %}
+        <div class="post_container">
+            {% for airport in airports %}
+                <div class="post_card">
+                    <a href="/airports/{{ airport.id }}">
+                        <img src="{% cloudinary_url airport.image1 %}" class="round" alt="">
+                        <div class="post_content">
+                            <h3>{{ airport.title }}</h3>
+                            <span class="stars">
+                            {% for file_id in ""|rjust:airport.rate %}
+                                <img src="{% static 'images/fullstar.svg' %}" alt="">
+                            {% endfor %}
+                                {% with notrate=airport.rate|subtract:5 %}
+                                    {% for file_id in ""|rjust:notrate %}
+                                        <img src="{% static 'images/empty_star.svg' %}" alt="">
+                                    {% endfor %}
+                                {% endwith %}
+                                <span>{{ airport.rate }}.0</span>
+                        </span>
+                            <div class="excerpt">
+                                <p class="mb-0">{{ airport.body | truncatewords:12 }} (more)</p>
+                            </div>
+                            <div class="card_bottom">
+                                <div class="tag">{{ airport.created_at | date:"Y/m/d" }}</div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% include "includes/pager.html" %}
+
+    {% else %}
+        <div class="notfound" style="height: calc(100vh - 348px)">
+            {% if request.GET.country or request.GET.q %}
+                <h3 class="text-center">Sorry We couldn't find that airport</h3>
+            {% endif %}
+        </div>
+    {% endif %}
+
+
+{% endblock %}

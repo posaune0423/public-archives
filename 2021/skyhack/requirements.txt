@@ -1,0 +1,11 @@
+gunicorn
+orator
+Pillow
+whitenoise
+cloudinary
+django-cloudinary-storage
+django
+django-heroku
+django-widget-tweaks
+django-pure-pagination
+django-countries

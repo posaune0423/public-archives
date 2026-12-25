@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}SkyHack | Edit Profile {% endblock %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block body %}
+    <div class="post-form-container">
+        <h3 class="mt-4 ml-4">Write new review</h3>
+        <div class="m-3">
+            <form action="" method="post" enctype="multipart/form-data" class="mt-3">
+                {% csrf_token %}
+                {% for item in form %}
+                    {% if item.name == 'rate' or item.name == 'airport' %}
+                        <div class="form-group mb-4">
+                            <label for="{{ item.id_for_label }}">{{ item.label }}</label>
+                            {{ item | add_class:'form-control' }}
+                        </div>
+                    {% elif item.name == 'body' %}
+                        <label for="body">{{ item.label }}</label>
+                        <div class="input-group mb-4">
+                            <editor
+                                    name="body"
+                                    ref="editor"
+                                    :api-key="apikey"
+                                    :initialValue="initialValue"
+                                    :init="init"
+                            ></editor>
+                        </div>
+                    {% else %}
+                        <div class="form-group mb-4">
+                            <label for="{{ item.id_for_label }}">{{ item.label }}</label>
+                            <input
+                                    type="{{ item.field.widget.input_type }}"
+                                    class="form-control"
+                                    {% if item.field.required %}required{% endif %}
+                                    name="{{ item.name }}"
+                                    placeholder="enter {{ item.label | lower }}">
+                        </div>
+                    {% endif %}
+                {% endfor %}
+                <button type="submit" class="btn btn-dark text-right my-4 mx-0">Save</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

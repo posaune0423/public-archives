@@ -1,0 +1,23 @@
+# python
+*.pyc
+*~
+__pycache__
+
+# pyenv
+.python-version
+myvenv
+
+# Mac
+.DS_Store
+
+# editor
+.idea
+.vscode
+
+# db
+db.sqlite3
+
+# django
+config/local_settings.py
+media
+staticfiles
