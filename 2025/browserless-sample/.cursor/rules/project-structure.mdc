@@ -1,0 +1,165 @@
+# プロジェクト構造ルール
+
+## フォルダ構成原則
+
+### `src/` - メインのソースコード
+- **`src/lib/`** - 外部SDK・サービスのラッパー
+  - Browserlessクライアント
+  - GraphQLクエリ群（個別ファイルで管理）
+  - サードパーティAPIクライアント
+
+- **`src/utils/`** - ユーティリティ関数
+  - ロガー
+  - 定数管理
+  - 共通ヘルパー関数
+
+### 設定ファイル
+- **`package.json`** - Bun依存関係管理
+- **`biome.json`** - Biomeフォーマット・リント設定
+- **`wrangler.jsonc`** - Cloudflare Workers設定
+- **`.dev.vars`** - 開発環境の環境変数
+
+### 開発環境設定
+- **`.vscode/`** - VSCode設定
+  - TypeScript拡張機能の設定
+  - Biomeフォーマッター設定
+  - デバッグ設定
+
+- **`.cursor/`** - Cursorエディタ設定
+  - プロジェクト固有のルール
+  - コーディング規約
+
+## ファイル配置ルール
+
+### 新しいファイルを作成する際の判断基準
+
+1. **GraphQLクエリを追加する場合**
+   ```
+   src/lib/queries/ に新しいファイルを作成
+   - ファイル名: 機能名.ts（例：get-user.ts）
+   - クエリ定数をexport
+   - index.tsでre-export
+   ```
+
+2. **外部サービス・SDKのラッパーを作成する場合**
+   ```
+   src/lib/ に配置
+   - サービス名-client.ts（例：browserless-client.ts）
+   - 汎用ユーティリティ（例：query-loader.ts）
+   ```
+
+3. **Cloudflare Workerロジックを追加する場合**
+   ```
+   src/worker.ts に追加
+   - スケジュールイベントハンドリング
+   - 環境変数の型定義（Env interface）
+   ```
+
+4. **Cronタスクを追加する場合**
+   ```
+   src/cron.ts に追加
+   - 新しいタスク関数を作成
+   - Env interfaceを受け取る設計
+   ```
+
+## 命名規則
+
+### ファイル名
+- **ケバブケース** を使用（例：`query-loader.ts`）
+- **機能を明確に表現** （例：`simple-browserql.ts`）
+- **拡張子を適切に** （`.ts`, `.json`, `.toml`）
+
+### TypeScript
+- **PascalCase**: 型・インターフェース・クラス
+- **camelCase**: 変数・関数・メソッド
+- **SCREAMING_SNAKE_CASE**: 定数
+
+## インポート規則
+
+### インポート順序
+1. Node.js標準ライブラリ
+2. サードパーティライブラリ
+3. プロジェクト内モジュール（相対パス）
+
+### インポートパス
+```typescript
+// TypeScript拡張子を含める
+import { loadQuery } from "./query-loader.ts";
+import { QUERIES } from "./queries.ts";
+```
+
+### GraphQLクエリの読み込み
+```typescript
+import { loadQuery } from "./query-loader.ts";
+const query = await loadQuery("get-title");
+```
+
+## 禁止事項
+
+### ❌ 避けるべきファイル配置
+- 無駄な深いネスト
+- 機能別ディレクトリの過度な分割
+- 汎用的すぎるファイル名
+
+### ❌ 避けるべきファイル名
+- `index.ts` の乱用
+- `utils.ts`, `helpers.ts` などの曖昧な名前
+- 長すぎるファイル名（40文字以上）
+
+### ❌ 避けるべきコーディングパターン
+- `globalThis`での環境変数アクセス（Cloudflare Workersではenv引数を使用）
+- 拡張子なしのインポート（TypeScriptでは.ts拡張子を含める）
+
+## 推奨パターン
+
+### ✅ 推奨されるファイル構成
+```
+src/
+├── lib/
+│   ├── queries/               # GraphQLクエリ群
+│   │   ├── index.ts           # re-export
+│   │   ├── get-title.ts       # ページタイトル
+│   │   ├── get-text.ts        # テキスト抽出
+│   │   └── get-screenshot.ts  # スクリーンショット
+│   └── simple-browserql.ts    # Browserlessクライアント
+├── utils/
+│   ├── constants.ts           # 定数管理
+│   └── logger.ts              # ログユーティリティ
+├── cron.ts                    # Cronタスク実装
+└── worker.ts                  # Cloudflare Worker
+```
+
+### ✅ 推奨される環境変数アクセス
+```typescript
+// Cloudflare Workers
+export default {
+  async scheduled(event: ScheduledEvent, env: Env): Promise<void> {
+    const apiKey = env.BROWSERLESS_API_KEY; // ✅ 正しい
+    // const apiKey = globalThis.BROWSERLESS_API_KEY; // ❌ 避ける
+  }
+};
+```
+
+## 新機能追加時のワークフロー
+
+1. **GraphQLクエリ** を `src/lib/queries/` に新規ファイルで追加
+2. **必要に応じてクライアント** を `src/lib/` で拡張
+3. **Cronタスク** を `src/cron.ts` に追加
+4. **Workerスケジューラー** を `src/worker.ts` で統合
+5. **設定ファイル** を適宜更新（wrangler.toml など）
+
+## 開発コマンド
+
+```bash
+# 依存関係インストール
+bun install
+
+# ローカル開発
+bun run dev
+
+# フォーマット・リント
+bun run check
+
+# デプロイ
+bun run deploy
+``` 
