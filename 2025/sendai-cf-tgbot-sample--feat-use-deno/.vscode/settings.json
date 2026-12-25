@@ -1,0 +1,7 @@
+{
+    "files.associations": {
+        ".denoflare": "jsonc",
+        ".cursorrules": "markdown"
+    },
+    "biome.enabled": false
+}
